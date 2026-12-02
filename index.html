@@ -213,22 +213,16 @@
             </div>
 
             <!-- Quick Action Modes -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- Mode 1: Ôn câu sai -->
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-rose-300 dark:hover:border-rose-800 transition-colors">
-                    <div>
-                        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
-                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Ôn tập các câu làm sai</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                            Tập trung luyện lại những câu bạn đã chọn sai để khắc sâu kiến thức trọng tâm.
-                        </p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="startCustomPractice('wrong')" class="flex-1 py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5">
+                            <span>Ôn câu sai (<span id="btn-wrong-count">0</span>)</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="replayCustomPractice('wrong')" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/70 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60 text-xs font-semibold transition-colors flex items-center justify-center gap-1" title="Xóa lịch sử câu sai và luyện lại từ đầu">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Luyện lại</span>
+                        </button>
                     </div>
-                    <button onclick="startCustomPractice('wrong')" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
-                        <span>Ôn câu sai (<span id="btn-wrong-count">0</span>)</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
                 </div>
 
                 <!-- Mode 2: Ôn câu đánh dấu -->
@@ -242,10 +236,16 @@
                             Xem lại danh sách các câu hỏi khó hoặc dễ nhầm lẫn mà bạn đã gắn sao lưu ý.
                         </p>
                     </div>
-                    <button onclick="startCustomPractice('bookmarked')" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
-                        <span>Ôn câu đánh dấu (<span id="btn-bookmark-count">0</span>)</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="startCustomPractice('bookmarked')" class="flex-1 py-2.5 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5">
+                            <span>Ôn câu đánh dấu (<span id="btn-bookmark-count">0</span>)</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="replayCustomPractice('bookmarked')" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/70 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60 text-xs font-semibold transition-colors flex items-center justify-center gap-1" title="Xóa lịch sử trả lời của các câu gắn sao và luyện lại">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Luyện lại</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Mode 3: Thi thử ngẫu nhiên -->
@@ -268,14 +268,19 @@
 
             <!-- Study Stages (Chia chặng 1 - 6 + Toàn bộ) -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Luyện tập theo chặng</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Chia nhỏ 281 câu thành 6 chặng giúp dễ học, dễ nhớ và kiểm soát tiến độ</p>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Luyện tập theo chặng & Quản lý tiến độ</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Chia nhỏ 281 câu thành 6 chặng — bạn có thể luyện tiếp hoặc nhấn <strong>Luyện lại</strong> bất kỳ chặng nào</p>
                     </div>
-                    <button onclick="startStage(1, 281, 'Toàn bộ 281 câu')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto">
-                        <i data-lucide="layers" class="w-4 h-4"></i> Làm toàn bộ 281 câu
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                        <button onclick="startStage(1, 281, 'Toàn bộ 281 câu')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-4 h-4"></i> Làm toàn bộ 281 câu
+                        </button>
+                        <button onclick="replayStage(1, 281, 'Toàn bộ 281 câu')" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/70 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/60 text-xs font-semibold transition-colors inline-flex items-center gap-1.5" title="Đặt lại toàn bộ 281 câu và luyện lại từ đầu">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Luyện lại 281 câu
+                        </button>
+                    </div>
                 </div>
 
                 <div id="stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -301,7 +306,11 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <!-- Replay Current Session Button -->
+                            <button onclick="replayCurrentSession()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 text-xs font-semibold transition-colors flex items-center gap-1.5" title="Xóa kết quả phần này và làm lại từ câu đầu">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại phần này
+                            </button>
                             <!-- Toggle Mobile Palette -->
                             <button onclick="togglePaletteModal()" class="lg:hidden px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5">
                                 <i data-lucide="grid" class="w-3.5 h-3.5"></i> Bảng câu hỏi
@@ -344,12 +353,17 @@
                         </div>
 
                         <!-- Bottom Navigation Controls -->
-                        <div class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-100 dark:border-slate-800">
-                            <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
-                                <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
-                            </button>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-100 dark:border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+                                </button>
+                                <button onclick="replayCurrentSession()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-amber-950/60 text-slate-600 hover:text-amber-700 dark:text-slate-300 dark:hover:text-amber-300 text-xs font-semibold transition-colors flex items-center gap-1.5" title="Làm lại phần này từ câu 1">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại phần này
+                                </button>
+                            </div>
 
-                            <span class="text-xs text-slate-400 hidden sm:inline">
+                            <span class="text-xs text-slate-400 hidden xl:inline">
                                 Phím tắt: <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">A B C D</kbd> chọn • <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">← →</kbd> chuyển câu
                             </span>
 
@@ -1010,8 +1024,8 @@
                 const pct = Math.round((done / count) * 100);
 
                 return `
-                    <div onclick="startStage(${st.start}, ${st.end}, '${st.title}')" class="group cursor-pointer rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 hover:border-blue-500 dark:hover:border-blue-500 hover:bg-white dark:hover:bg-slate-800 transition-all flex flex-col justify-between">
-                        <div>
+                    <div class="group rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 hover:border-blue-500 dark:hover:border-blue-500 hover:bg-white dark:hover:bg-slate-800 transition-all flex flex-col justify-between">
+                        <div onclick="startStage(${st.start}, ${st.end}, '${st.title}')" class="cursor-pointer">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="text-xs font-bold text-blue-600 dark:text-blue-400">Chặng ${idx + 1}</span>
                                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${done}/${count} câu</span>
@@ -1019,13 +1033,24 @@
                             <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">${st.title}</h4>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${st.desc}</p>
                         </div>
-                        <div class="mt-4">
-                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                                <div class="h-full bg-blue-600 rounded-full transition-all" style="width: ${pct}%"></div>
+                        <div class="mt-4 space-y-3">
+                            <div>
+                                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-600 rounded-full transition-all" style="width: ${pct}%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                                    <span>Đúng: ${right}/${done}</span>
+                                    <span>${pct}%</span>
+                                </div>
                             </div>
-                            <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
-                                <span>Đúng: ${right}/${done}</span>
-                                <span>${pct}%</span>
+                            <div class="flex items-center gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <button onclick="startStage(${st.start}, ${st.end}, '${st.title}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors text-center">
+                                    ${done > 0 && done < count ? 'Làm tiếp' : 'Bắt đầu'}
+                                </button>
+                                <button onclick="replayStage(${st.start}, ${st.end}, '${st.title}')" class="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-amber-50 dark:hover:bg-amber-950/50 text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors inline-flex items-center gap-1" title="Xóa lịch sử và luyện lại ${st.title}">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    <span>Luyện lại</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1034,6 +1059,62 @@
         }
 
         // ==================== PRACTICE LOGIC ====================
+        function clearAnswersForQuestions(questionList) {
+            questionList.forEach(q => {
+                delete userProgress.answers[q.id];
+            });
+            saveProgress();
+            updateDashboardStats();
+            renderStagesGrid();
+        }
+
+        function replayStage(start, end, title) {
+            const slice = QUESTIONS_DATA.slice(start - 1, end);
+            clearAnswersForQuestions(slice);
+            practiceSession.questions = slice;
+            practiceSession.title = title;
+            practiceSession.currentIndex = 0;
+            showToast(`Đã đặt lại và bắt đầu luyện lại ${title}!`, "success");
+            switchView('practice');
+        }
+
+        function replayCustomPractice(type) {
+            if (type === 'wrong') {
+                const wrongList = QUESTIONS_DATA.filter(q => userProgress.answers[q.id] && userProgress.answers[q.id] !== q.ans);
+                if (wrongList.length === 0) {
+                    showToast("Hiện tại không có câu làm sai nào để luyện lại.", "info");
+                    return;
+                }
+                clearAnswersForQuestions(wrongList);
+                practiceSession.questions = wrongList;
+                practiceSession.title = `Ôn tập câu làm sai (${wrongList.length} câu)`;
+                practiceSession.currentIndex = 0;
+                showToast(`Đã xóa lịch sử ${wrongList.length} câu sai — bắt đầu luyện lại!`, "success");
+                switchView('practice');
+            } else if (type === 'bookmarked') {
+                const bmList = QUESTIONS_DATA.filter(q => userProgress.bookmarks[q.id]);
+                if (bmList.length === 0) {
+                    showToast("Bạn chưa đánh dấu sao câu hỏi nào.", "info");
+                    return;
+                }
+                clearAnswersForQuestions(bmList);
+                practiceSession.questions = bmList;
+                practiceSession.title = `Câu hỏi đánh dấu sao (${bmList.length} câu)`;
+                practiceSession.currentIndex = 0;
+                showToast(`Đã đặt lại kết quả ${bmList.length} câu đánh dấu sao — bắt đầu luyện lại!`, "success");
+                switchView('practice');
+            }
+        }
+
+        function replayCurrentSession() {
+            if (!practiceSession.questions || practiceSession.questions.length === 0) return;
+            clearAnswersForQuestions(practiceSession.questions);
+            practiceSession.currentIndex = 0;
+            renderPracticeQuestion();
+            renderPalettes();
+            showToast(`Đã làm mới "${practiceSession.title}" từ câu đầu tiên!`, "success");
+        }
+
         function startStage(start, end, title) {
             practiceSession.questions = QUESTIONS_DATA.slice(start - 1, end);
             practiceSession.title = title;
